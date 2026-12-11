@@ -1,0 +1,16 @@
+# Calls the lab platform (tekkomundip/platform, ADR 0020). Do not edit: the lab restores this file.
+# Opens a PR that copies the image from the environment below. A teammate approves; merge = deploy.
+name: promote
+on:
+  workflow_dispatch:
+    inputs:
+      to:
+        description: Target environment
+        type: choice
+        options: [stg, prod]
+        required: true
+jobs:
+  lab:
+    uses: tekkomundip/platform/.github/workflows/team-deploy.yml@v1
+    with: {kind: promote, to: "${{ inputs.to }}"}
+    permissions: {contents: write, pull-requests: write, statuses: write, packages: read, actions: write}

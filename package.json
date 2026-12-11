@@ -1,0 +1,17 @@
+{
+  "name": "team-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LABSE team project starter",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

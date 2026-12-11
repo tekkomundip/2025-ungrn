@@ -1,0 +1,16 @@
+# Calls the lab platform (tekkomundip/platform, ADR 0020). Do not edit: the lab restores this file.
+# Every PR: tests, manifests, image build, promotion gate. Every merge to main: image + deploy to dev.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore: ["deploy/**", "**.md"]
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  lab:
+    uses: tekkomundip/platform/.github/workflows/team-ci.yml@v1
+    permissions: {contents: write, packages: write, statuses: write}
