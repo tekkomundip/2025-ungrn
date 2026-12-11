@@ -1,4 +1,4 @@
 # Set by CI on branch env/dev after every merge to main (Argo CD deploys dev from that branch).
 # Leave it empty here.
 image:
-  tag: ""
+  tag: "2da4aae74f88188bfe09825f460b7ef1f7258555"
